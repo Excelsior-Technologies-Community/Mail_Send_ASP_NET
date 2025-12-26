@@ -1,0 +1,60 @@
+﻿@model EmailViewModel
+
+<h4 class="mb-4">Send Email</h4>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<form asp-action="Send" method="post" novalidate>
+
+    @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+    
+    <div class="mb-3">
+        <label class="form-label">From</label>
+        <input type="email"
+               class="form-control"
+               value="np769593@gmail.com"
+               readonly />
+        <small class="text-muted">
+            This email is sent from your system account
+        </small>
+    </div>
+
+    
+    <div class="mb-3">
+        <label class="form-label">To Email</label>
+        <input asp-for="ToEmail" class="form-control" />
+        <span asp-validation-for="ToEmail" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Subject</label>
+        <input asp-for="Subject" class="form-control" />
+        <span asp-validation-for="Subject" class="text-danger"></span>
+    </div>
+
+    
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Write your message here..."></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        <i class="bi bi-envelope-fill me-1"></i>
+        Send Email
+    </button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
